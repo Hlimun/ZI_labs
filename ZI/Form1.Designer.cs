@@ -58,7 +58,7 @@
             tableLayoutPanel1.Controls.Add(lblResult, 0, 5);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
-            tableLayoutPanel1.Margin = new Padding(2, 2, 2, 2);
+            tableLayoutPanel1.Margin = new Padding(2);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 8;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 6F));
@@ -76,7 +76,7 @@
             // 
             btnEncrypt.Anchor = AnchorStyles.Right;
             btnEncrypt.Location = new Point(182, 407);
-            btnEncrypt.Margin = new Padding(2, 2, 2, 2);
+            btnEncrypt.Margin = new Padding(2);
             btnEncrypt.Name = "btnEncrypt";
             btnEncrypt.Size = new Size(190, 26);
             btnEncrypt.TabIndex = 7;
@@ -88,7 +88,7 @@
             // 
             btnDecrypt.Anchor = AnchorStyles.Left;
             btnDecrypt.Location = new Point(376, 407);
-            btnDecrypt.Margin = new Padding(2, 2, 2, 2);
+            btnDecrypt.Margin = new Padding(2);
             btnDecrypt.Name = "btnDecrypt";
             btnDecrypt.Size = new Size(190, 26);
             btnDecrypt.TabIndex = 8;
@@ -104,17 +104,18 @@
             cbChoiceMethod.DropDownStyle = ComboBoxStyle.DropDownList;
             cbChoiceMethod.FormattingEnabled = true;
             cbChoiceMethod.Location = new Point(2, 2);
-            cbChoiceMethod.Margin = new Padding(2, 2, 2, 2);
+            cbChoiceMethod.Margin = new Padding(2);
             cbChoiceMethod.Name = "cbChoiceMethod";
             cbChoiceMethod.Size = new Size(744, 23);
             cbChoiceMethod.TabIndex = 0;
+            cbChoiceMethod.SelectedIndexChanged += cbChoiceMethod_SelectedIndexChanged;
             // 
             // rtbResult
             // 
             tableLayoutPanel1.SetColumnSpan(rtbResult, 2);
             rtbResult.Dock = DockStyle.Fill;
             rtbResult.Location = new Point(2, 282);
-            rtbResult.Margin = new Padding(2, 2, 2, 2);
+            rtbResult.Margin = new Padding(2);
             rtbResult.Name = "rtbResult";
             rtbResult.ReadOnly = true;
             rtbResult.Size = new Size(744, 108);
@@ -126,7 +127,7 @@
             tableLayoutPanel1.SetColumnSpan(tbKey, 2);
             tbKey.Dock = DockStyle.Fill;
             tbKey.Location = new Point(2, 198);
-            tbKey.Margin = new Padding(2, 2, 2, 2);
+            tbKey.Margin = new Padding(2);
             tbKey.Name = "tbKey";
             tbKey.Size = new Size(744, 23);
             tbKey.TabIndex = 2;
@@ -136,7 +137,7 @@
             tableLayoutPanel1.SetColumnSpan(rtbOpenText, 2);
             rtbOpenText.Dock = DockStyle.Fill;
             rtbOpenText.Location = new Point(2, 58);
-            rtbOpenText.Margin = new Padding(2, 2, 2, 2);
+            rtbOpenText.Margin = new Padding(2);
             rtbOpenText.Name = "rtbOpenText";
             rtbOpenText.Size = new Size(744, 108);
             rtbOpenText.TabIndex = 1;
@@ -189,7 +190,7 @@
             ClientSize = new Size(748, 448);
             Controls.Add(tableLayoutPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "Form1";
             Text = "ZI";
             Load += Method_Load;

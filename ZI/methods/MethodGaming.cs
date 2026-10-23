@@ -76,5 +76,14 @@ namespace ZI.methods
 
             return gamma;
         }
+
+        public Color ThemeColor => Color.Lavender; 
+        public Color TextColor => Color.Indigo;
+        public string KeyHint => "Введите A, C, T(0) через пробел (например: 5 11 32)";
+
+        public string Validate(string text, string key, bool isEncrypt)
+        {
+            return null;
+        }
     }
 }

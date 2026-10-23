@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Text;
 using System.Diagnostics;
+using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace ZI.methods
 {
@@ -275,13 +276,9 @@ namespace ZI.methods
             return output32;
         }
 
-        public string Encrypt(string text, string key)
+        private byte[] EncryptOneBlock(byte[] block, bool[][] subKeys)
         {
-            byte[] bytes = Convert.FromHexString(text);
-            if (bytes.Length != 8)
-                throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
-
-            bool[] bits = BytesToBits(bytes);
+            bool[] bits = BytesToBits(block);
             bool[] afterIP = Permute(bits, IP);
 
             bool[] L = new bool[32];
@@ -289,15 +286,6 @@ namespace ZI.methods
 
             Array.Copy(afterIP, 0, L, 0, 32);
             Array.Copy(afterIP, 32, R, 0, 32);
-
-            // 0123456789ABCDEF
-            // CC00CCFFF0AAF0AA
-            // 133457799BBCDFF1
-
-            byte[] bytesKey = Convert.FromHexString(key);
-            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
-
-            bool[][] subKeys = GenerateSubKeys(bytesKey);
 
             for (int i = 0; i < 16; i++)
             {
@@ -320,16 +308,12 @@ namespace ZI.methods
 
             bool[] chiper = Permute(final, IP_INV);
 
-            return Convert.ToHexString(BitsToBytes(chiper));
+            return BitsToBytes(chiper);
         }
 
-        public string Decrypt(string text, string key)
+        private byte[] DecryptOneBlock(byte[] block, bool[][] subKeys)
         {
-            byte[] bytes = Convert.FromHexString(text);
-            if (bytes.Length != 8)
-                throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
-
-            bool[] bits = BytesToBits(bytes);
+            bool[] bits = BytesToBits(block);
             bool[] afterIP = Permute(bits, IP);
 
             bool[] L = new bool[32];
@@ -337,15 +321,6 @@ namespace ZI.methods
 
             Array.Copy(afterIP, 0, L, 0, 32);
             Array.Copy(afterIP, 32, R, 0, 32);
-
-            // 0123456789ABCDEF
-            // CC00CCFFF0AAF0AA
-            // 133457799BBCDFF1
-
-            byte[] bytesKey = Convert.FromHexString(key);
-            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
-
-            bool[][] subKeys = GenerateSubKeys(bytesKey);
 
             for (int i = 0; i < 16; i++)
             {
@@ -368,7 +343,79 @@ namespace ZI.methods
 
             bool[] chiper = Permute(final, IP_INV);
 
-            return Convert.ToHexString(BitsToBytes(chiper));
+            return BitsToBytes(chiper);
+        }
+
+        // 0123456789ABCDEF
+        // CC00CCFFF0AAF0AA
+        // 133457799BBCDFF1
+
+        public string Encrypt(string text, string key)
+        {
+            byte[] bytesKey = Convert.FromHexString(key);
+            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
+            bool[][] subKeys = GenerateSubKeys(bytesKey);
+
+            byte[] bytesText = Encoding.UTF8.GetBytes(text);
+
+            int bytesForAdd = 8 - (bytesText.Length % 8);
+            byte[] readyBytesTextForEncrypt = new byte[bytesText.Length + bytesForAdd];
+            Array.Copy(bytesText, readyBytesTextForEncrypt, bytesText.Length);
+            for(int i = bytesText.Length; i < readyBytesTextForEncrypt.Length; i++)
+            {
+                readyBytesTextForEncrypt[i] = (byte)bytesForAdd;
+            }
+
+            var resultHex = new StringBuilder();
+            for(int i = 0; i < readyBytesTextForEncrypt.Length; i += 8)
+            {
+                byte[] block = new byte[8];
+                Array.Copy(readyBytesTextForEncrypt, i, block, 0, 8);
+
+                byte[] encryptBlock = EncryptOneBlock(block, subKeys);
+                resultHex.Append(Convert.ToHexString(encryptBlock));
+            }
+
+            return resultHex.ToString();
+        }
+
+        public string Decrypt(string text, string key)
+        {
+            byte[] bytesKey = Convert.FromHexString(key);
+            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
+
+            bool[][] subKeys = GenerateSubKeys(bytesKey);
+
+            byte[] bytes = Convert.FromHexString(text);
+
+            byte[] decryptBytes = new byte[bytes.Length];
+            for (int i = 0; i < bytes.Length; i += 8)
+            {
+                byte[] block = new byte[8];
+                Array.Copy(bytes, i, block, 0, 8);
+
+                byte[] decryptBlock = DecryptOneBlock(block, subKeys);
+                Array.Copy(decryptBlock, 0, decryptBytes, i, 8);
+            }
+
+            int paddingSize = decryptBytes[decryptBytes.Length - 1];
+            if (paddingSize < 1 || paddingSize > 8)
+                throw new ArgumentException("Ошибка padding'а. Неверный ключ или поврежденный текст.");
+
+            int origLength = decryptBytes.Length - paddingSize;
+            byte[] result = new byte[origLength];
+            Array.Copy(decryptBytes, result, origLength);
+
+            return Encoding.UTF8.GetString(result);
+        }
+
+        public Color ThemeColor => Color.MistyRose; 
+        public Color TextColor => Color.DarkRed;
+        public string KeyHint => "Введите 16 Hex-символов (например: 133457799BBCDFF1)";
+
+        public string Validate(string text, string key, bool isEncrypt)
+        {
+            return null;
         }
     }
 }
