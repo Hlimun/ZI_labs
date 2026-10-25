@@ -7,7 +7,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace ZI.methods
 {
-    public class AlgorithmDES : Cipher
+    public class AlgorithmDES : ICipher
     {
         public string Name => "алгоритм DES";
 
@@ -413,9 +413,10 @@ namespace ZI.methods
         public Color TextColor => Color.DarkRed;
         public string KeyHint => "Введите 16 Hex-символов (например: 133457799BBCDFF1)";
 
-        public string Validate(string text, string key, bool isEncrypt)
+        public bool TryValidate(string text, string key, bool isEncrypt, out Exception e)
         {
-            return null;
+            e = default;
+            return true;
         }
     }
 }

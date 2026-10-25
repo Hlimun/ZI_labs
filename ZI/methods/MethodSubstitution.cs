@@ -1,14 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ZI.methods
 {
-    public class MethodSubstitution : Cipher
+    public class MethodSubstitution : ICipher
     {
         public string Name => "Подстановка";
 
-        //static List<char> normalAlphabet = new List<char>() { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' };
         private const string normalAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         //QWERTYUIOPASDFGHJKLZXCVBNM
         public string Encrypt (string text, string key)
@@ -17,54 +14,39 @@ namespace ZI.methods
             for (int i = 0; i < text.Length; i++)
             {
                 int index = text[i] - 'A';
+                
                 result[i] = key[index];
             }
 
             return new string(result);
         }
 
-        public string Decrypt (string text, string key)
+        public string Decrypt(string text, string key)
         {
-            int[] reverseKey = new int[256];
-            for(int i = 0; i < 256; i++)
+            // TODO: исправить ошибку.
+            var reverseKey = new char['Z'-'A'+1];
+
+            for (int i = 0; i < key.Length; i++)
             {
-                reverseKey[i] = -1;
+                reverseKey[key[i] - 'A'] = (char)(i + 'A');
             }
 
-            for(int i = 0; i < key.Length; i++)
-            {
-                reverseKey[key[i]] = i;
-            }
-
-            var result = new char[text.Length];
-            for (int i = 0; i < text.Length; i++)
-            {
-                int index = reverseKey[text[i]];
-                result[i] = normalAlphabet[index];
-            }
-
-            return new string(result);
+            return Encrypt(text, new string(reverseKey));
         }
 
         public Color ThemeColor => Color.AliceBlue; 
         public Color TextColor => Color.DarkSlateGray;
         public string KeyHint => "Введите 26 букв (A-Z) без повторов";
 
-        public string Validate(string text, string key, bool isEncrypt)
+        public bool TryValidate(string text, string key, bool isEncrypt, out Exception e)
         {
-            if(string.IsNullOrEmpty(text))
+            foreach (char c in text)
             {
-                return "Текст не может быть пустым";
-            }
-
-            if (string.IsNullOrEmpty(key))
-            {
-                return "Ключ не может быть пустым";
-            }
-
-            if (key.Length != 26)
-            {
-                return "Ключ должен состоять ровно из 26 символов";
+                if (c < 'A' || c > 'Z')
+                {
+                    e = new TextException();
+                    return false;
+                }
             }
 
             bool[] seen = new bool[26];
@@ -72,21 +54,28 @@ namespace ZI.methods
             foreach (char c in key)
             {
                 if (c < 'A' || c > 'Z')
-                    return "Ключ может содержать только заглавные латинские буквы (A-Z)";
+                {
+                    e = new KeyValueException("Ключ может содержать только заглавные латинские буквы (A-Z)");
+                    return false;
+                }
 
                 int index = c - 'A';
                 if (seen[index])
-                    return "Ключ не должен содержать повторяющихся символов";
+                {
+                    e = new KeyValueException("Ключ не должен содержать повторяющихся символов");
+                    return false;
+                }
                 seen[index] = true;
             }
 
-            foreach (char c in text)
+            if (key.Length != 26)
             {
-                if (c < 'A' || c > 'Z')
-                    return "Текст может содержать только заглавные латинские буквы (A-Z)";
+                e = new KeyLengthException(key.Length);
+                return false;
             }
 
-            return null;
+            e = default;
+            return true;
         }
     }
 }

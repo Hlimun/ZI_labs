@@ -6,11 +6,17 @@ using System.Text;
 
 namespace ZI.methods
 {
-    public class MethodGaming : Cipher
+    public class MethodGaming : ICipher
     {
         public string Name => "Гаммирование";
 
         //const int A = 21, C = 33, T_0 = 20, B = 256;
+
+        // cmsg[i] = msg[i] (+) key[i]
+        // msg[i] = cmsg[i] (+) key[i]
+        // Нужно реализовать по такому методу
+
+
         public string Encrypt(string text, string key)
         {
             int txtLength = text.Length;
@@ -23,6 +29,7 @@ namespace ZI.methods
             List<char> chiper = new List<char>() { };
 
             var str = new StringBuilder();
+
 
             for (int i = 0; i < txtLength; i++)
             {
@@ -81,9 +88,10 @@ namespace ZI.methods
         public Color TextColor => Color.Indigo;
         public string KeyHint => "Введите A, C, T(0) через пробел (например: 5 11 32)";
 
-        public string Validate(string text, string key, bool isEncrypt)
+        public bool TryValidate(string text, string key, bool isEncrypt, out Exception e)
         {
-            return null;
+            e = default;
+            return true;
         }
     }
 }

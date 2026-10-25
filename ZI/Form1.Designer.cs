@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             tableLayoutPanel1 = new TableLayoutPanel();
             btnEncrypt = new Button();
-            btnDecrypt = new Button();
             cbChoiceMethod = new ComboBox();
             rtbResult = new RichTextBox();
             tbKey = new TextBox();
@@ -39,6 +38,7 @@
             lblOpenText = new Label();
             lblKey = new Label();
             lblResult = new Label();
+            btnDecrypt = new Button();
             tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -48,7 +48,6 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel1.Controls.Add(btnEncrypt, 0, 7);
-            tableLayoutPanel1.Controls.Add(btnDecrypt, 1, 7);
             tableLayoutPanel1.Controls.Add(cbChoiceMethod, 0, 0);
             tableLayoutPanel1.Controls.Add(rtbResult, 0, 6);
             tableLayoutPanel1.Controls.Add(tbKey, 0, 4);
@@ -56,6 +55,7 @@
             tableLayoutPanel1.Controls.Add(lblOpenText, 0, 1);
             tableLayoutPanel1.Controls.Add(lblKey, 0, 3);
             tableLayoutPanel1.Controls.Add(lblResult, 0, 5);
+            tableLayoutPanel1.Controls.Add(btnDecrypt, 1, 7);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Margin = new Padding(2);
@@ -75,6 +75,7 @@
             // btnEncrypt
             // 
             btnEncrypt.Anchor = AnchorStyles.Right;
+            btnEncrypt.ForeColor = SystemColors.ActiveCaptionText;
             btnEncrypt.Location = new Point(182, 407);
             btnEncrypt.Margin = new Padding(2);
             btnEncrypt.Name = "btnEncrypt";
@@ -83,18 +84,6 @@
             btnEncrypt.Text = "Зашифровать";
             btnEncrypt.UseVisualStyleBackColor = true;
             btnEncrypt.Click += btnEncrypt_Click;
-            // 
-            // btnDecrypt
-            // 
-            btnDecrypt.Anchor = AnchorStyles.Left;
-            btnDecrypt.Location = new Point(376, 407);
-            btnDecrypt.Margin = new Padding(2);
-            btnDecrypt.Name = "btnDecrypt";
-            btnDecrypt.Size = new Size(190, 26);
-            btnDecrypt.TabIndex = 8;
-            btnDecrypt.Text = "Расшифровать";
-            btnDecrypt.UseVisualStyleBackColor = true;
-            btnDecrypt.Click += btnDecrypt_Click;
             // 
             // cbChoiceMethod
             // 
@@ -181,6 +170,18 @@
             lblResult.Size = new Size(63, 15);
             lblResult.TabIndex = 6;
             lblResult.Text = "Результат:";
+            // 
+            // btnDecrypt
+            // 
+            btnDecrypt.Anchor = AnchorStyles.Left;
+            btnDecrypt.Location = new Point(376, 407);
+            btnDecrypt.Margin = new Padding(2);
+            btnDecrypt.Name = "btnDecrypt";
+            btnDecrypt.Size = new Size(190, 26);
+            btnDecrypt.TabIndex = 8;
+            btnDecrypt.Text = "Расшифровать";
+            btnDecrypt.UseVisualStyleBackColor = true;
+            btnDecrypt.Click += btnDecrypt_Click;
             // 
             // Form1
             // 
