@@ -7,6 +7,8 @@ namespace ZI
     {
         private ICipher CurrentCypher { get; set; }
 
+        private bool _isEncrypt = true;
+
         public Form1()
         {
             InitializeComponent();
@@ -32,16 +34,20 @@ namespace ZI
 
         private void btnEncrypt_Click(object sender, EventArgs e)
         {
-            var chiper = (ICipher)cbChoiceMethod.SelectedItem;
-            string result = chiper.Encrypt(rtbOpenText.Text, tbKey.Text);
-            rtbResult.Text = result;
+            _isEncrypt = true;
+            ProcessAction();
+            //var chiper = (ICipher)cbChoiceMethod.SelectedItem;
+            //string result = chiper.Encrypt(rtbOpenText.Text, tbKey.Text);
+            //rtbResult.Text = result;
         }
 
         private void btnDecrypt_Click(object sender, EventArgs e)
         {
-            var chiper = (ICipher)cbChoiceMethod.SelectedItem;
-            string result = chiper.Decrypt(rtbOpenText.Text, tbKey.Text);
-            rtbResult.Text = result;
+            _isEncrypt = false;
+            ProcessAction();
+            //var chiper = (ICipher)cbChoiceMethod.SelectedItem;
+            //string result = chiper.Decrypt(rtbOpenText.Text, tbKey.Text);
+            //rtbResult.Text = result;
         }
 
         private void cbChoiceMethod_SelectedIndexChanged(object sender, EventArgs e)
@@ -70,6 +76,29 @@ namespace ZI
             cbChoiceMethod.BackColor = Color.White;
         }
 
+        private void ProcessAction()
+        {
+            string text = rtbOpenText.Text;
+            string key = tbKey.Text;
+
+            if (!CurrentCypher.TryValidate(text, key, _isEncrypt, out var exc))
+            {
+                rtbOpenText.ForeColor = Color.Red;
+                lblResult.Text = exc.Message;
+                lblResult.ForeColor = Color.Red;
+                return;
+            }
+
+            rtbOpenText.ForeColor = CurrentCypher.TextColor;
+            lblResult.Text = "Результат:";
+            lblResult.ForeColor = CurrentCypher.TextColor;
+
+            if (_isEncrypt)
+                rtbResult.Text = CurrentCypher.Encrypt(text, key);
+            else
+                rtbResult.Text = CurrentCypher.Decrypt(text, key);
+        }
+
         private void Input_Changed(object sender, EventArgs e)
         {
             string text = rtbOpenText.Text;
@@ -88,7 +117,7 @@ namespace ZI
                 return;
             }
 
-            if (!CurrentCypher.TryValidate(text, key, true, out var exc))
+            if (!CurrentCypher.TryValidate(text, key, _isEncrypt, out var exc))
             {
                 try
                 {
@@ -130,6 +159,7 @@ namespace ZI
 
                 btnEncrypt.Enabled = true;
                 btnDecrypt.Enabled = true;
+                _isEncrypt = true;
             }            
         }
     }

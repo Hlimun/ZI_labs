@@ -44,7 +44,7 @@ namespace ZI.methods
             {
                 if (c < 'A' || c > 'Z')
                 {
-                    e = new TextException();
+                    e = new TextException("Текст может содержать только заглавные латинские буквы (A-Z)");
                     return false;
                 }
             }
@@ -70,7 +70,7 @@ namespace ZI.methods
 
             if (key.Length != 26)
             {
-                e = new KeyLengthException(key.Length);
+                e = new KeyLengthException(key.Length, 26);
                 return false;
             }
 

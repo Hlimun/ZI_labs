@@ -77,11 +77,6 @@ namespace ZI.methods
         }
 
         // TODO: избавиться, переписать метод шифрования без создания копии строки с добавленынми пробелами.
-        //private string NormalLength(string text)
-        //{
-        //    int x = (15 - (text.Length % 15)) % 15;
-        //    return text.PadRight(text.Length + x, ' ');
-        //}
 
         public Color ThemeColor => Color.Honeydew; 
         public Color TextColor => Color.DarkOliveGreen;
@@ -93,7 +88,7 @@ namespace ZI.methods
             {
                 if ((c < 'A' || c > 'Z') && c != ' ')
                 {
-                    exc = new TextException();
+                    exc = new TextException("Текст может содержать только заглавные латинские буквы (A-Z) и пробел");
                     return false;
                 }
             }
@@ -102,7 +97,7 @@ namespace ZI.methods
 
             if (keyMas.Length != 15)
             {
-                exc = new KeyLengthException(keyMas.Length);
+                exc = new KeyLengthException(keyMas.Length, 15);
                 return false;
             }
 
@@ -133,31 +128,6 @@ namespace ZI.methods
 
             exc = default;
             return true;
-        }
-    }
-
-    public class TextException : Exception
-    {
-        public TextException() : base("Текст может содержать только заглавные латинские буквы (A-Z) и пробел")
-        {
-        }
-    }
-
-    public class KeyLengthException : Exception
-    {
-        public KeyLengthException(int keyLength) : base($"Ключ должен состоять ровно из 15 чисел, разделенных пробелом, а оказался {keyLength}")
-        {
-            KeyLength = keyLength;
-        }
-
-        public int KeyLength { get; }
-    }
-
-    public class KeyValueException : Exception
-    {
-        public KeyValueException(string message) : base(message)
-        {
-            
         }
     }
 }

@@ -14,28 +14,22 @@ namespace ZI.methods
 
         // cmsg[i] = msg[i] (+) key[i]
         // msg[i] = cmsg[i] (+) key[i]
-        // Нужно реализовать по такому методу
 
+        private int B = 256;
 
         public string Encrypt(string text, string key)
         {
-            int txtLength = text.Length;
-            string[] key_mas_str = key.Split(' ');
-            int[] key_mas = key_mas_str.Select(s => int.Parse(s, CultureInfo.InvariantCulture)).ToArray();
+            int[] keyMas = key.Split(' ').Select(s => int.Parse(s)).ToArray();
 
-            List<int> gamma =  gamFun(key_mas, txtLength);
+            var str = new StringBuilder(text.Length * 2);
 
-            List<int> txtlist = new List<int>() { };
-            List<char> chiper = new List<char>() { };
+            int T = keyMas[2];
 
-            var str = new StringBuilder();
-
-
-            for (int i = 0; i < txtLength; i++)
+            for (int i = 0; i < text.Length; i++)
             {
-                int ch = text[i];
-                int encrypted = (ch + gamma[i]) % key_mas[3];
+                int encrypted = text[i] ^ T;
                 str.Append(encrypted.ToString("X2"));
+                T = (keyMas[0] * T + keyMas[1]) % B;
             }
 
             return str.ToString();
@@ -43,54 +37,74 @@ namespace ZI.methods
 
         public string Decrypt(string text, string key)
         {
-            if (text.Length % 2 != 0)
-                throw new ArgumentException("Некорректная hex-строка");
-
-            int txtLength = text.Length / 2;
             int[] keyMas = key.Split(' ').Select(s => int.Parse(s)).ToArray();
 
-            List<int> gamma = gamFun(keyMas, txtLength);
+            int txtLength = text.Length / 2;
 
-            var sb = new StringBuilder();
+            var sb = new StringBuilder(txtLength);
+
+            int T = keyMas[2];
+
             for (int i = 0; i < txtLength; i++)
             {
                 int symbol = Convert.ToInt32(text.Substring(i * 2, 2), 16);
-                int decrypted = (symbol - gamma[i]) % keyMas[3];
-                if (decrypted < 0) decrypted += keyMas[3];
+                int decrypted = symbol ^ T;
                 sb.Append((char)decrypted);
+                T = (keyMas[0] * T + keyMas[1]) % B;
             }
             return sb.ToString();
-        }
-
-        private List<int> gamFun(int[] key, int txtLength)
-        {
-            List<int> gamma = new List<int>() { };
-            
-            for (int i = 0; i < txtLength; i++)
-            {
-                int T;
-                if (i == 0)
-                {
-                    gamma.Add(key[2]);
-                }
-                else
-                {
-                    T = (key[0] * gamma[i - 1] + key[1]) % key[3];
-                    gamma.Add(T);
-                }
-                Console.Write(gamma[i] + " ");
-            }
-
-            return gamma;
         }
 
         public Color ThemeColor => Color.Lavender; 
         public Color TextColor => Color.Indigo;
         public string KeyHint => "Введите A, C, T(0) через пробел (например: 5 11 32)";
 
-        public bool TryValidate(string text, string key, bool isEncrypt, out Exception e)
+        public bool TryValidate(string text, string key, bool isEncrypt, out Exception exc)
         {
-            e = default;
+            if (!isEncrypt)
+            {
+                if(text.Length % 2 != 0)
+                {
+                    exc = new TextException("Длина шифртекста (Hex) должна быть четной");
+                    return false;
+                }
+
+                foreach(char c in text)
+                {
+                    bool isHex = ( c >= '0' && c <= '9') || (c >= 'A' && c <= 'F');
+
+                    if (!isHex)
+                    {
+                        exc = new TextException("Шифртекст должен состоять только из Hex-символов (0-9, A-F)");
+                        return false;
+                    }
+                }
+            }
+
+            string[] keyMas = key.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            if (keyMas.Length != 3)
+            {
+                exc = new KeyLengthException(keyMas.Length, 3);
+                return false;
+            }
+
+            foreach (string oneKey in keyMas)
+            {
+                if (!int.TryParse(oneKey, out int num))
+                {
+                    exc = new KeyValueException("Ключ может содержать только числа");
+                    return false;
+                }
+
+                if (num < 0)
+                {
+                    exc = new KeyValueException("Числа в ключе должны быть больше 0");
+                    return false;
+                }
+            }
+
+            exc = default;
             return true;
         }
     }

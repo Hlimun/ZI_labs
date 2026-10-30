@@ -353,7 +353,6 @@ namespace ZI.methods
         public string Encrypt(string text, string key)
         {
             byte[] bytesKey = Convert.FromHexString(key);
-            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
             bool[][] subKeys = GenerateSubKeys(bytesKey);
 
             byte[] bytesText = Encoding.UTF8.GetBytes(text);
@@ -382,7 +381,6 @@ namespace ZI.methods
         public string Decrypt(string text, string key)
         {
             byte[] bytesKey = Convert.FromHexString(key);
-            if (bytesKey.Length != 8) throw new ArgumentException("Нужно ровно 8 байт (16 hex-символов)");
 
             bool[][] subKeys = GenerateSubKeys(bytesKey);
 
@@ -399,8 +397,6 @@ namespace ZI.methods
             }
 
             int paddingSize = decryptBytes[decryptBytes.Length - 1];
-            if (paddingSize < 1 || paddingSize > 8)
-                throw new ArgumentException("Ошибка padding'а. Неверный ключ или поврежденный текст.");
 
             int origLength = decryptBytes.Length - paddingSize;
             byte[] result = new byte[origLength];
@@ -413,9 +409,47 @@ namespace ZI.methods
         public Color TextColor => Color.DarkRed;
         public string KeyHint => "Введите 16 Hex-символов (например: 133457799BBCDFF1)";
 
-        public bool TryValidate(string text, string key, bool isEncrypt, out Exception e)
+
+        public bool TryValidate(string text, string key, bool isEncrypt, out Exception exc)
         {
-            e = default;
+            if (!isEncrypt)
+            {
+                if (text.Length % 16 != 0)
+                {
+                    exc = new TextException("Длина шифртекста (Hex) должна быть кратна 16");
+                    return false;
+                }
+
+                foreach (char c in text)
+                {
+                    bool isHex = (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F');
+
+                    if (!isHex)
+                    {
+                        exc = new TextException("Шифртекст должен состоять только из Hex-символов (0-9, A-F)");
+                        return false;
+                    }
+                }
+            }
+
+            if (key.Length != 16)
+            {
+                exc = new KeyLengthException(key.Length, 16);
+                return false;
+            }
+
+            foreach (char oneKey in key)
+            {
+                bool isHexKey = (oneKey >= '0' && oneKey <= '9') || (oneKey >= 'A' && oneKey <= 'F');
+
+                if (!isHexKey)
+                {
+                    exc = new TextException("Ключ должен состоять только из Hex-символов (0-9, A-F)");
+                    return false;
+                }
+            }
+
+            exc = default;
             return true;
         }
     }

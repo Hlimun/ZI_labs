@@ -58,7 +58,6 @@
             tableLayoutPanel1.Controls.Add(btnDecrypt, 1, 7);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
-            tableLayoutPanel1.Margin = new Padding(2);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 8;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 6F));
@@ -69,17 +68,16 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 6F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 24F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12F));
-            tableLayoutPanel1.Size = new Size(748, 448);
+            tableLayoutPanel1.Size = new Size(1069, 747);
             tableLayoutPanel1.TabIndex = 6;
             // 
             // btnEncrypt
             // 
             btnEncrypt.Anchor = AnchorStyles.Right;
             btnEncrypt.ForeColor = SystemColors.ActiveCaptionText;
-            btnEncrypt.Location = new Point(182, 407);
-            btnEncrypt.Margin = new Padding(2);
+            btnEncrypt.Location = new Point(260, 676);
             btnEncrypt.Name = "btnEncrypt";
-            btnEncrypt.Size = new Size(190, 26);
+            btnEncrypt.Size = new Size(271, 43);
             btnEncrypt.TabIndex = 7;
             btnEncrypt.Text = "Зашифровать";
             btnEncrypt.UseVisualStyleBackColor = true;
@@ -92,10 +90,9 @@
             cbChoiceMethod.Dock = DockStyle.Fill;
             cbChoiceMethod.DropDownStyle = ComboBoxStyle.DropDownList;
             cbChoiceMethod.FormattingEnabled = true;
-            cbChoiceMethod.Location = new Point(2, 2);
-            cbChoiceMethod.Margin = new Padding(2);
+            cbChoiceMethod.Location = new Point(3, 3);
             cbChoiceMethod.Name = "cbChoiceMethod";
-            cbChoiceMethod.Size = new Size(744, 23);
+            cbChoiceMethod.Size = new Size(1063, 33);
             cbChoiceMethod.TabIndex = 0;
             cbChoiceMethod.SelectedIndexChanged += cbChoiceMethod_SelectedIndexChanged;
             // 
@@ -103,11 +100,10 @@
             // 
             tableLayoutPanel1.SetColumnSpan(rtbResult, 2);
             rtbResult.Dock = DockStyle.Fill;
-            rtbResult.Location = new Point(2, 282);
-            rtbResult.Margin = new Padding(2);
+            rtbResult.Location = new Point(3, 466);
             rtbResult.Name = "rtbResult";
             rtbResult.ReadOnly = true;
-            rtbResult.Size = new Size(744, 108);
+            rtbResult.Size = new Size(1063, 180);
             rtbResult.TabIndex = 3;
             rtbResult.Text = "";
             // 
@@ -115,20 +111,18 @@
             // 
             tableLayoutPanel1.SetColumnSpan(tbKey, 2);
             tbKey.Dock = DockStyle.Fill;
-            tbKey.Location = new Point(2, 198);
-            tbKey.Margin = new Padding(2);
+            tbKey.Location = new Point(3, 327);
             tbKey.Name = "tbKey";
-            tbKey.Size = new Size(744, 23);
+            tbKey.Size = new Size(1063, 31);
             tbKey.TabIndex = 2;
             // 
             // rtbOpenText
             // 
             tableLayoutPanel1.SetColumnSpan(rtbOpenText, 2);
             rtbOpenText.Dock = DockStyle.Fill;
-            rtbOpenText.Location = new Point(2, 58);
-            rtbOpenText.Margin = new Padding(2);
+            rtbOpenText.Location = new Point(3, 95);
             rtbOpenText.Name = "rtbOpenText";
-            rtbOpenText.Size = new Size(744, 108);
+            rtbOpenText.Size = new Size(1063, 180);
             rtbOpenText.TabIndex = 1;
             rtbOpenText.Text = "";
             // 
@@ -138,10 +132,9 @@
             lblOpenText.AutoSize = true;
             tableLayoutPanel1.SetColumnSpan(lblOpenText, 2);
             lblOpenText.ForeColor = SystemColors.Window;
-            lblOpenText.Location = new Point(328, 41);
-            lblOpenText.Margin = new Padding(2, 0, 2, 0);
+            lblOpenText.Location = new Point(467, 67);
             lblOpenText.Name = "lblOpenText";
-            lblOpenText.Size = new Size(92, 15);
+            lblOpenText.Size = new Size(135, 25);
             lblOpenText.TabIndex = 4;
             lblOpenText.Text = "Исходный тест:";
             // 
@@ -151,10 +144,9 @@
             lblKey.AutoSize = true;
             tableLayoutPanel1.SetColumnSpan(lblKey, 2);
             lblKey.ForeColor = SystemColors.Window;
-            lblKey.Location = new Point(353, 181);
-            lblKey.Margin = new Padding(2, 0, 2, 0);
+            lblKey.Location = new Point(504, 299);
             lblKey.Name = "lblKey";
-            lblKey.Size = new Size(41, 15);
+            lblKey.Size = new Size(60, 25);
             lblKey.TabIndex = 5;
             lblKey.Text = "Ключ:";
             // 
@@ -164,20 +156,18 @@
             lblResult.AutoSize = true;
             tableLayoutPanel1.SetColumnSpan(lblResult, 2);
             lblResult.ForeColor = SystemColors.Window;
-            lblResult.Location = new Point(342, 265);
-            lblResult.Margin = new Padding(2, 0, 2, 0);
+            lblResult.Location = new Point(488, 438);
             lblResult.Name = "lblResult";
-            lblResult.Size = new Size(63, 15);
+            lblResult.Size = new Size(93, 25);
             lblResult.TabIndex = 6;
             lblResult.Text = "Результат:";
             // 
             // btnDecrypt
             // 
             btnDecrypt.Anchor = AnchorStyles.Left;
-            btnDecrypt.Location = new Point(376, 407);
-            btnDecrypt.Margin = new Padding(2);
+            btnDecrypt.Location = new Point(537, 676);
             btnDecrypt.Name = "btnDecrypt";
-            btnDecrypt.Size = new Size(190, 26);
+            btnDecrypt.Size = new Size(271, 43);
             btnDecrypt.TabIndex = 8;
             btnDecrypt.Text = "Расшифровать";
             btnDecrypt.UseVisualStyleBackColor = true;
@@ -185,13 +175,12 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDarkDark;
-            ClientSize = new Size(748, 448);
+            ClientSize = new Size(1069, 747);
             Controls.Add(tableLayoutPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(2);
             Name = "Form1";
             Text = "ZI";
             Load += Method_Load;
